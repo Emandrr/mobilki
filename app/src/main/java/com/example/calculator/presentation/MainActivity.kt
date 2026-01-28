@@ -2,6 +2,8 @@ package com.example.calculator.presentation
 
 import CalculatorViewModelFactory
 import ThemeViewModelFactory
+import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.graphics.Color
 import android.os.Bundle
 import android.widget.Button
@@ -16,7 +18,9 @@ import com.example.calculator.R
 import com.example.calculator.data.datasource.CalculatorDataSource
 import com.example.calculator.data.remote.FirebaseDataSource
 import com.example.calculator.data.repository.CalculatorRepositoryImpl
+import com.example.calculator.data.security.PassKeyStorage
 import com.example.calculator.domain.usecase.*
+
 
 class MainActivity : AppCompatActivity() {
 
@@ -28,6 +32,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
         setContentView(R.layout.activity_main)
 
         rootLayout = findViewById(R.id.rootLayout)
